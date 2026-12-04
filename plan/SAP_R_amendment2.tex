@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,enumitem}
+\title{SAP R, amendment 2: peptide-position analyses, MoTrPAC contrasts, heterogeneity-aware bounds}
+\date{Frozen before any group-level peptide intensity or MoTrPAC table was opened. Date: 2026-11-06.}
+\author{}
+\begin{document}
+\maketitle
+\paragraph{Status.} All analyses here are post hoc relative to SAP R v1.0. What had been seen at freezing: the list of dystrophin peptides identified in the pooled Li 2020 DDA library (176 peptides, no sample-level values), and summary rows for CAV3 in the MoTrPAC search page.
+
+\section*{P. Peptide position within a protein}
+\textbf{Question.} Does failing myocardium show loss of signal in one part of dystrophin or dystroglycan relative to another part of the same protein (review: proteolytic cleavage; selective loss of $\beta$-dystroglycan)?
+
+\textbf{Regions, fixed in advance.} Dystrophin (P11532, 3685 aa): N, 1--337 (actin-binding domain and hinge 1); R1, 338--1357 (Dp427 only); R2, 1358--3064 (shared with shorter isoforms); C, 3065--3685 (shared with Dp71). Dystroglycan (Q14118, 895 aa): $\alpha$, 30--653; $\beta$-ecto, 654--715; $\beta$-rest, 716--895. Utrophin (P46939, 3433 aa) is the comparator: N, 1--310; C, 2800--3433.
+
+\textbf{Peptides.} Gene-specific peptides only, with no match to the utrophin sequence for dystrophin and vice versa; quantified in at least 70\% of samples of the cohort. Each peptide is centred on its control mean, which removes peptide-specific response.
+
+\textbf{Primary estimand.} $\Delta_{N-C}$: (mean N minus mean C in failing hearts) minus the same in controls, log$_2$ scale. Two-sided sample-label permutation test (exact if feasible, otherwise $10^5$ permutations). Direction from the literature (N-terminal loss) is recorded but not used for the test.
+
+\textbf{Secondary.} (a) slope of centred signal on residue position; (b) each region against the others; (c) $\alpha$ minus $\beta$ and $\beta$-ecto minus $\beta$-rest for dystroglycan; (d) peptide-against-rest-of-protein interaction with BH correction within protein; (e) competitive calibration: the same first-tenth minus last-sixth contrast on every protein with at least 3 peptides in each end, reporting the percentile of dystrophin.
+
+\textbf{Cohorts and replication.} Li 2020, PXD008934, and discovery if the DIA-NN peptide report becomes available. Replication means same direction in at least two cohorts by the partial-conjunction rule of SAP R. Pooling uses random effects.
+
+\textbf{Reading a negative.} Bounded only if the random-effects 95\% CI lies inside $\pm0.5$ log$_2$, stated as a limit on the regional imbalance in tissue peptide signal. Otherwise undetermined. Missing coverage of a region means not measured. Absence of imbalance does not exclude cleavage whose fragments remain equally detectable by MS, or cleavage after a peptide-poor site.
+
+\section*{M. MoTrPAC rat heart (healthy animals, endurance training)}
+\textbf{M1.} For CAV3, ANXA1, DMD, DAG1: logFC at each time point and sex; random-effects pool at 8 weeks across sexes. A CI inside $\pm0.5$ means no change above that size under physiological load. This is a contrast with pathological remodelling, not a replication.
+
+\textbf{M2.} DMD--OXPHOS rank correlation (same OXPHOS definition, mapped to rat orthologues) in sedentary controls and after removing sex-by-group means in all animals, with permutation within strata, raw and partial on the sarcomere score. Falsification rule: a lower 95\% limit above $+0.30$ weakens the claim of a coupling gained in failure; an upper limit below $+0.30$ is compatible with it; anything else is undetermined.
+
+\section*{B. No-change bounds under heterogeneity}
+All no-change statements of SAP R are recomputed from cohort estimates and standard errors with DerSimonian--Laird random effects, and with a $t$ reference on $k-1$ degrees of freedom. Both are reported beside the fixed-effect result. A protein keeps the label bounded only if the random-effects interval lies inside $\pm0.5$; the $t$ interval is a sensitivity analysis because two or three cohorts estimate $\tau^2$ poorly.
+\end{document}

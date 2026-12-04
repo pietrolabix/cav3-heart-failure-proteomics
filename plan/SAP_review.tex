@@ -1,0 +1,136 @@
+% Separate statistical analysis plan: analyses anchored on Pradhan & Maczewski, Int. J. Mol. Sci. 2026, 27, 7948.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\title{Statistical Analysis Plan R: Dystroglycan and the Dystrophin--Glycoprotein Complex in Human Heart Failure, Anchored on the
+Questions of Pradhan and M\k{a}czewski (2026)}
+\author{Version 1.0, 4 November 2026. Frozen before any analysis in this plan was run; see Section 9.}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Purpose}
+This plan replaces the investigator-compiled protein lists and hypotheses of the earlier plan (SAP v1.0--1.6) with those of a
+single published source: B.S. Pradhan and M. M\k{a}czewski, \emph{Emerging Roles of Dystroglycan in Cardiac Remodeling, Fibrosis,
+and Heart Failure}, Int. J. Mol. Sci. 2026, 27, 7948. Proteins come from the text, Figures 2--4 and Table 1 of that review; questions
+are those it states as open. Nothing else selects a protein or a hypothesis. The earlier plan is not amended and stays in force for
+the existing manuscript.
+
+\section{Disclosure of prior knowledge}
+This is not a blind plan. All data were available and the analyst knows these earlier results: the DGC core and extended set tests
+in all three cohorts; protein-level results for the DGC, caveolin-3 and $\beta1$-syntrophin; the respiratory-chain correlation of
+dystrophin and caveolin-3 (M1); the negative SRF and Hippo tests M2 and M3; the plasma DGC results; the basement-membrane ligand
+factor; and the null results for glycaemia. Early exploratory analyses of YAP targets, SRF targets, OXPHOS, fibrosis and
+glycosylation genes exist in the discovery cohort (\texttt{results/A06--A10}); they were not reopened for this plan. For the modules
+membrane repair, T-tubule, proteases, proteasome and mechanosensing, and for every replication in the public cohorts other than the
+DGC sets, no result was known. Before this plan was frozen only a detection table was inspected (Section 4), which uses no group
+contrast. Conclusions on already-seen results are therefore replication or re-estimation, not confirmation.
+
+\section{Questions from the review}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+Id & Question & Section & Addressed by \\
+\midrule
+Q1 & Are $\beta$-dystroglycan, dystroglycan glycosylation and DGC signalling altered, and in distinct ways, in HFrEF? & 1 & Families T, P; abundance only \\
+Q2 & Is selective loss of dystroglycan independent of dystrophin loss? & 13 & Family P (DAG1, DMD), link L1 \\
+Q3 & Is the sarcoglycan--sarcospan complex involved in acquired remodelling? & 2 & Module R2 \\
+Q4 & Is the matriglycan machinery changed; do LARGE1/LARGE2 compensate? & 3 & Module R3, discovery only \\
+Q5 & Does dystroglycan relate to caveolin-mediated repair, or do they operate independently? & 4 & Links L2, L3; module R5 \\
+Q6 & Is dystroglycan linked to T-tubule and calcium-handling proteins in failing hearts? & 5 & Link L4; module R6 \\
+Q7 & Is it linked to Hippo--YAP and MRTF--SRF? & 6 & Links L5, L6; modules R7, R8 \\
+Q8 & Are proteases of $\beta$-dystroglycan related to dystroglycan abundance? & 8, 13 & Link L7; module R10; plasma MMP9 \\
+Q9 & Is the proteasome related to dystroglycan in the human heart? & 9 & Link L8; module R11 \\
+Q10 & Is dystroglycan related to mitochondrial content? & 10 & Link L9 \\
+Q11 & Is dystroglycan deficiency related to fibrosis in human HFrEF? & 11 & Link L10; module R12 \\
+Q12 & Is dystroglycan more relevant in non-ischaemic than ischaemic failure? & 8 & Family E \\
+Q13 & Is dysfunction early or secondary to failure? & 5, 13 & Family S (cross-sectional stages only) \\
+Q14 & Could dystroglycan become a clinical indicator of progression? & 13 & Family O \\
+Q15 & Does diabetes alter dystroglycan? & 3, 13 & Family D, descriptive \\
+\bottomrule
+\end{longtable}
+\noindent\textbf{Not addressable with these data, and not attempted:} matriglycan amount and chain length, site-specific
+glycosylation, $\alpha$- versus $\beta$-dystroglycan (one protein group, one Olink assay), the 30\,kDa fragment, phosphorylation,
+ubiquitination, localisation, T-tubule morphology, causality, and direction in time.
+
+\section{Proteins}
+Inclusion rule: a protein named by the review, or a member of a family it names, in connection with dystroglycan or DGC biology in
+the heart. Full lists are in \texttt{definitions.py} and are part of this plan. Family-level expansions, which are the analyst's
+reading of a family name: sarcoglycans (SGCA, B, D, G, E, Z), syntrophins (SNTA1, B1, B2, G1, G2), laminin (LAMA2, LAMB1, LAMC1,
+the dystroglycan ligand laminin-211), thrombospondin (THBS1--4), annexins (A1, A2, A5, A6), Hippo (YAP1, WWTR1, TEAD1--4, LATS1/2,
+STK3/4), integrins (ITGB1, ITGA5, ITGA7), proteasome (PSMA1--7, PSMB1--7, PSMC1--6). The review writes ``collagen types I and II'';
+COL1A1, COL1A2 and COL2A1 follow the text and COL3A1 is added because cardiac fibrosis concerns collagen III. Respiratory chain
+(section 10; no protein named): nuclear-encoded subunits by symbol prefix (NDUF, SDHA--D, UQCR, CYC1, COX4--8, ATP5), without
+assembly factors. Excluded: cardiomyopathy genes named only as other causes (TTN, LMNA, BAG3, MYH7), and pathways named without
+a protein (autophagy, inflammasome, microtubules). No YAP or SRF target proteins are used, because the review names none.
+
+\noindent Detection (blind to group): modules are tested in a cohort when $\geq3$ of their proteins are measured. Hence R7 Hippo and R3
+glycosylation can be tested in the discovery cohort only; R8 MRTF--SRF (2, 1 and 1 proteins) is protein-level only.
+A discovery protein with more than 25\% of samples in that sample's lowest 2\% (imputation tail) is flagged.
+
+\section{Data}
+Discovery (D): 17 LVAD versus 9 donor; abundances as supplied. Li et al.\ 2020 (L): 29 failing versus 15 donor. PXD008934 (P): 17
+HFrEF versus 7 non-failing; 6 compensated hypertrophy used in Family S. Public cohorts: proteins in $\geq70\%$ of samples, no
+imputation. Plasma (O): Olink Explore HT, 70 HF versus 16 controls, proteins with $\leq50\%$ of samples below LOD.
+\textbf{Abundances are used without any cardiomyocyte referencing in all primary analyses.} This removes an analyst-devised step
+that has no direct precedent; referencing is a sensitivity analysis.
+
+\section{Primary families}
+\paragraph{Replicability.} For each direction, $p_c$ is the one-sided $p$-value in cohort $c$. With $n$ cohorts tested and
+$p_{(2)}$ the second smallest, the partial-conjunction $p$-value for ``altered in the same direction in at least two cohorts''
+(Benjamini and Heller 2008) is $(n-1)\,p_{(2)}$; the two-sided value is twice the smaller of the two directions, capped at 1. A
+result needs at least two tested cohorts; otherwise it is labelled discovery-only and is corrected separately.
+
+\paragraph{Family T: modules, disease versus control (Q1, Q3, Q5--Q11).} Module score: mean of row $z$-scores. In each cohort, two
+tests are applied, a self-contained label-permutation test (exact over all $\binom{26}{9}$ splits in D; 100,000 permutations in L and
+P) and a competitive test (CAMERA, Wu and Smyth 2012). The cohort-level $p$ for a direction is the larger of the two one-sided
+$p$-values (intersection--union), so a module counts only if it moves and also moves more than the proteome. BH across modules with at
+least two tested cohorts.
+
+\paragraph{Family P: proteins, disease versus control (Q1, Q2, Q4).} Moderated $t$ on the whole proteome of each cohort with missing
+values allowed. Partial conjunction as above; BH across all review proteins with at least two tested cohorts. Proteins measured in
+one cohort are listed as discovery-only with their own BH. Effects are pooled by inverse-variance weighting.
+
+\paragraph{Claims of no change.} ``No change'' may be claimed only when the 95\% CI of the pooled log$_2$ fold change lies within
+$\pm0.5$ (about a 30\% change) and at least two cohorts contribute. Otherwise the result is inconclusive.
+
+\paragraph{Family L: links within failing hearts (Q2, Q5--Q11).} Dystroglycan (DAG1) is the anchor, as in the review. Partners: L1
+DMD; L2 CAV3; L3 repair module without CAV3; L4 T-tubule; L5 Hippo; L6 MRTF--SRF; L7 proteases; L8 proteasome; L9 respiratory chain;
+L10 fibrosis; L11 GJA1; L12 ligands; L13 glycosylation; L14 mechanosensing. Partner score: mean row $z$ of measured proteins ($\geq1$).
+Statistic: Spearman $\rho$ within failing hearts. Two nulls: permutation of the partner score (100,000), and a competitive null of
+10,000 random partner sets of equal size matched to the partner proteins by abundance decile, which measures how strongly DAG1
+correlates with any cardiac protein set of similar abundance. The cohort-level $p$ is the larger of the two. Partial conjunction across
+cohorts; pooled $\rho$ by Fisher $z$; BH across the 14 links, with L5 and L13 assessed as tested.
+
+\section{Secondary families}
+\paragraph{Family E: aetiology (Q12).} ICM versus DCM in L (15, 14) and P (6, 6) for modules R1, R2, R5, R12 and DAG1, by permutation,
+combined by weighted Stouffer; BH. The discovery cohort (2 ICM, 12 DCM, 3 other) is not tested.
+\paragraph{Family S: stage (Q13).} In P, non-failing versus compensated hypertrophy and compensated hypertrophy versus HFrEF, for all
+modules with $\geq3$ proteins and for DAG1 and DMD, 100,000 permutations; BH per contrast. These are cross-sectional stages from
+different patients. They are not a time course.
+\paragraph{Family O: plasma (Q8, Q14).} For each review protein passing LOD: HF versus controls adjusted for age and BMI; within HF,
+NT-proBNP, 6-minute walk, handgrip and psoas density (rank-normal), adjusted for age, BMI and eGFR, HC3 errors; BH per outcome across
+proteins; Freedman--Lane 10,000 permutations for hits; rank of each hit among all LOD-passing assays reported. The sarcopenia index is
+not used, because in these data it correlates 0.6--0.8 with handgrip, psoas density and psoas index and thus repeats them. Q8: plasma
+DAG1 versus plasma MMP9 within HF, with the same adjustment, compared against all LOD-passing assays.
+\paragraph{Family D: diabetes (Q15).} Treated diabetes, plasma DGC proteins and tissue R1 and R3 scores within HF; descriptive.
+
+\section{Sensitivity analyses (all reported, none rescues a result)}
+S1, sarcomere-referenced abundance. S2, analysis of covariance with the sarcomeric score as a covariate, which estimates the slope
+instead of forcing it to 1. S3, discovery cohort additionally adjusted for log biopsy mass and for age. S4, PXD008934 restricted
+to ICM and DCM. S5, Family L as partial Spearman on the sarcomeric score, and with DMD as anchor. S6, plasma after removing the first
+principal component of all assays, and with plate as a covariate.
+
+\section{Reporting and freeze}
+Permutation $p$-values are $(b+1)/(B+1)$. All results are reported whatever their direction, including families with no signal.
+Associations are not described causally; ``tracks'' and ``loss'' are not used for cross-sectional abundance. Any later analysis is
+labelled post hoc. An extension to bulk RNA-seq of failing hearts, which could reach low-abundance enzymes absent from proteomes, is
+not part of this plan and would need its own amendment. The SHA-256 of this file and of \texttt{definitions.py} are recorded in
+\texttt{results/FREEZE.txt} before \texttt{run\_review.py} is first executed.
+\end{document}

@@ -1,0 +1,8 @@
+*.xlsx
+*.xls
+*.csv
+*.gz
+*.parquet
+*.pkl
+results/
+__pycache__/

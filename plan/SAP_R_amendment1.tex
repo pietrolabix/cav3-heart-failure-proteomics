@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\title{SAP R, amendment 1: earlier positive results and the membrane-repair network}
+\author{Written before the analyses below were computed}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\paragraph{Status.} Post hoc relative to SAP R v1.0. Nothing here changes the frozen SAP R results, which stay reported as they are.
+Definitions are fixed here so that the new work does not drift. Part A revisits results that have already been seen, so
+its discovery-cohort values carry no confirmatory weight; only its replication-cohort results for questions not previously computed
+are new information, and they remain exploratory.
+
+\section*{Part A: earlier positive results (OXPHOS and others)}
+\begin{enumerate}[label=A\arabic*.]
+\item \textbf{Ledger.} Every positive result of manuscript v11 is listed with its original value, its later value and the reason for any change.
+No result is dropped. Four labels: \emph{replicated}; \emph{discovery only, internally robust}; \emph{changed meaning}; \emph{artefact}.
+\item \textbf{OXPHOS abundance.} OXPHOS and complexes I--V (subunit prefixes as in definitions.py) in failing versus control hearts in each
+cohort, with the SAP R rule (permutation and CAMERA, partial conjunction across cohorts; BH across the six sets).
+\item \textbf{Specification grid for the link.} Anchors: DMD; DMD+CAV3 (M1 without the YAP term); DAG1; the ComplexPortal DGC score.
+Targets: OXPHOS, complexes I--V. Adjustment: none; sarcomeric score. Cohorts: D, L, P. Every cell is reported (Spearman within failing hearts,
+matched competitive null 10,000 sets). Joint evidence for an anchor: partial conjunction over cohorts for the OXPHOS target.
+\item \textbf{Pathway rank.} All KEGG pathways with at least 10 measured proteins ranked by mean $\rho$ with DMD and with DMD+CAV3, per cohort.
+\item \textbf{Heterogeneity.} Cochran $Q$ between cohorts on Fisher-$z$ values, raw and sarcomere-partial; jackknife influence in discovery.
+\item \textbf{Aetiology.} Discovery is mostly DCM (12 of 17), so the link is computed within DCM and within ICM in Li (14, 15) and PXD008934 (6, 6);
+descriptive, with the comparison DCM versus ICM by Fisher $z$.
+\item \textbf{Failing versus control.} The same link in control hearts, and a label-permutation test of the difference (10,000).
+\end{enumerate}
+
+\section*{Part B: membrane-repair proteins}
+Set: DYSF, TRIM72, ANXA1, ANXA2, ANXA5, ANXA6, CAV3 (R5 of SAP R). TRIM72 is measured in discovery only, ANXA5 in Li only; ANXA2 and CAV3 in D and L;
+the others in all three. In discovery, values flagged by the gap check are set to missing for this part.
+\begin{enumerate}[label=B\arabic*.]
+\item \textbf{Pairwise structure.} Spearman within failing and within control hearts per cohort; competitive null of random protein pairs matched on the
+abundance decile of both partners (10,000); pairs pooled by Fisher $z$; BH across pairs; sarcomere partial reported beside each value.
+\item \textbf{Set coherence.} Mean pairwise $\rho$ against matched random sets of the same size (10,000), per cohort.
+\item \textbf{Sub-structure.} Hierarchical clustering of the pooled correlation matrix, read with cell-composition scores and HPA single-cell annotations.
+\item \textbf{External proteome.} For each repair protein, Spearman with all proteins within failing hearts per cohort. A replicated partner has the same sign
+and lies within the top 1\% of $|\rho|$ of the cohort in at least two cohorts. KEGG enrichment of the pooled ranking: difference of mean Fisher $z$ in versus out of the set,
+null from permuting the anchor across samples within cohort (2,000), BH within anchor. Overlap with STRING physical links is reported.
+\item \textbf{External traits.} Within 17 LVAD patients: NT-proBNP, age, BMI, 6MWT, handgrip, psoas density and area, quadriceps thickness, sarcopenia index, frailty index,
+albumin, CRP, creatinine, eGDR. Permutation $p$, BH within protein. Expected power is low; reported as such.
+\item \textbf{External lipids.} Myocardial lipid classes (PS, PC, PE, SM, Cer, cholesterol-containing classes, CL as available), as class share of total area;
+same statistic; the sample mapping is assumed, not verified.
+\item \textbf{Deviations, proteins.} Failing minus control effects from SAP R, plus differential coupling for each pair by label permutation (10,000), pooled over cohorts.
+\item \textbf{Deviations, patients.} For each failing heart and protein, a leave-one-heart-out ridge prediction from the other repair proteins and the sarcomeric score; residuals are
+scaled by MAD; a heart is flagged at $|z|\geq 3.5$. A multivariate distance (Ledoit--Wolf covariance) with a parametric-bootstrap null flags hearts at $p<0.05/n$.
+Flagged hearts are compared on aetiology, biopsy mass and clinical traits, descriptively.
+\end{enumerate}
+\paragraph{Interpretation rule.} Correlation is called supported only if it exceeds the matched competitive null and is seen in at least two cohorts.
+A result seen in one cohort is labelled as such, not removed.
+\end{document}
